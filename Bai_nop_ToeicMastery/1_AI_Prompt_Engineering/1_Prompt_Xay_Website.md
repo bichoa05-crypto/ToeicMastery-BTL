@@ -1,6 +1,6 @@
 # Prompt xây website TOEIC Mastery
 
-Chuỗi 7 prompt nhóm dùng với AI lập trình (Claude Code) để xây website https://toeicmastery.click (Next.js + TypeScript + Prisma + PostgreSQL). Mã nguồn kết quả nằm ở [toeic-mastery-main/](../../toeic-mastery-main/).
+Chuỗi 7 prompt nhóm dùng với AI lập trình để xây website https://toeicmastery.click (Next.js + TypeScript + Prisma + PostgreSQL). Mã nguồn kết quả nằm ở [toeic-mastery-main/](../../toeic-mastery-main/).
 
 Mọi prompt theo khung **R-C-T-C-O**: Role (vai trò) → Context (bối cảnh) → Task (nhiệm vụ) → Constraints (ràng buộc đánh số) → Output (định dạng đầu ra). Mỗi prompt xong thì chạy `npm run typecheck` và `npm run lint` rồi mới sang prompt tiếp theo.
 

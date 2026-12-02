@@ -4,7 +4,7 @@ Bộ prompt nhóm dùng để **xây website** [toeicmastery.click](https://toei
 
 | File | Nội dung |
 |---|---|
-| [1_Prompt_Xay_Website.md](1_Prompt_Xay_Website.md) | Chuỗi 7 prompt (P1–P7) dùng với Claude Code để xây website: kiến trúc, luyện đề và chấm điểm, từ vựng + ôn lặp lại ngắt quãng, AI Mentor, blog SEO, admin + thanh toán, kiểm tra cuối |
+| [1_Prompt_Xay_Website.md](1_Prompt_Xay_Website.md) | Chuỗi 7 prompt (P1–P7) dùng với AI lập trình để xây website: kiến trúc, luyện đề và chấm điểm, từ vựng + ôn lặp lại ngắt quãng, AI Mentor, blog SEO, admin + thanh toán, kiểm tra cuối |
 | [2_Prompt_AI_Agents.md](2_Prompt_AI_Agents.md) | Prompt nguyên văn của 7 nhóm agent: Tutor Agent, AI Mentor, Blog SEO Writer, Threads v2/v3, Reply Bot, bộ workflow v4 (Threads 1–3, Facebook 1–3, Group hub, Học mỗi ngày) |
 | [Bo_Prompt_AI_Agent_ToeicMastery.docx](Bo_Prompt_AI_Agent_ToeicMastery.docx) | Bản Word gộp 2 file trên |
 
