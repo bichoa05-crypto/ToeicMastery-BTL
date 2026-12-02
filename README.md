@@ -2,6 +2,8 @@
 
 Repo bài tập lớn: website luyện thi TOEIC, AI Agent marketing và báo cáo số liệu của [TOEIC Mastery](https://toeicmastery.click).
 
+Website: [https://toeicmastery.click](https://toeicmastery.click)
+
 | Thư mục | Nội dung |
 |---|---|
 | [Bai_nop_ToeicMastery/](Bai_nop_ToeicMastery/README.md) | **Bài nộp**: AI Prompt Engineering, Bộ AI Skills, workflow n8n, báo cáo số liệu các kênh |
@@ -9,4 +11,4 @@ Repo bài tập lớn: website luyện thi TOEIC, AI Agent marketing và báo c�
 | [.claude/skills/](.claude/skills/) | 7 skill của nhóm, Claude Code tự nạp khi mở repo này |
 | [luu_tru/](luu_tru/) | Mẫu email (EmailJS) dùng cho website, giữ lại để tham khảo |
 
-Mã nguồn website là bản chụp nhánh `main` của repo [toeic-mastery-main](https://github.com/duattn2005-arch/toeic-mastery-main) ngày 02/12/2026.
+Repo website đầy đủ (mã nguồn, workflow n8n, lịch sử commit): [toeic-mastery-main](https://github.com/duattn2005-arch/toeic-mastery-main).
