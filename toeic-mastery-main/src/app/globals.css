@@ -1,0 +1,1801 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "driver.js/dist/driver.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;
+
+  /* Base surfaces: cool neutral with a faint green cast (one gray family) */
+  --background: #eaf2ee;
+  --foreground: #0d1a17;
+  --card: #ffffff;
+  --card-foreground: #13201d;
+  --popover: #ffffff;
+  --popover-foreground: #13201d;
+
+  /* Brand: deep teal (single accent) */
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --primary-hover: #0b5f58;
+  --secondary: #e0ece9;
+  --secondary-foreground: #0a524c;
+  --accent: #d9eee9;
+  --accent-foreground: #0a524c;
+
+  --muted: #e7edeb;
+  --muted-foreground: #45534f;
+
+  --destructive: #d93f45;
+  --destructive-foreground: #ffffff;
+  --success: #16a36f;
+  --success-foreground: #ffffff;
+  --warning: #e9a020;
+  --warning-foreground: #1c1400;
+  --info: #2f7fd0;
+  --info-foreground: #ffffff;
+
+  --border: #d3ddd9;
+  --input: #cbd6d2;
+  --ring: #2aa396;
+
+  /* Sidebar: light morning glass (dark mode overrides below) */
+  --sidebar: #eef7f3;
+  --sidebar-foreground: #2a3a35;
+  --sidebar-muted-foreground: #4b5a55;
+  --sidebar-active: #0d1a17;
+  --sidebar-active-bg: #d4ece5;
+  --sidebar-border: #d3e3dd;
+  --sidebar-ring: #0f766e;
+
+  /* Chart palette */
+  --chart-1: #0f766e;
+  --chart-2: #2f7fd0;
+  --chart-3: #16a36f;
+  --chart-4: #e9a020;
+  --chart-5: #d93f45;
+
+  --shadow-color: 168 30% 14%;
+
+  /* Accents and scene tints that follow the Live theme. These defaults are
+     the lily-pond-cat teal; the [data-site-theme] blocks at the end of this
+     file swap them (and the core tokens above) for every other theme. */
+  --brand-soft: #0f766e;
+  --brand-from: #0f766e;
+  --brand-via: #0d9488;
+  --brand-to: #14b8a6;
+  --brand-glow: #5eead4;
+  --brand-deep: #14b8a6;
+  --scrim: #f4faf7;
+  --scene-from: #e9f6f1;
+  --scene-to: #d2ebe2;
+  --ambient-1: #0f766e;
+  --ambient-2: #0b5f58;
+  --ambient-3: #167d8c;
+  --ambient-4: #1f8f78;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dark {
+  --background: #08100e;
+  --foreground: #eef6f3;
+  --card: #10211c;
+  --card-foreground: #eef6f3;
+  --popover: #10211c;
+  --popover-foreground: #e4eeea;
+
+  --primary: #2dd4bf;
+  --primary-foreground: #052622;
+  --primary-hover: #5eead4;
+  --secondary: #173a32;
+  --secondary-foreground: #a7f0e4;
+  --accent: #143d35;
+  --accent-foreground: #5eead4;
+
+  --muted: #172c27;
+  --muted-foreground: #a5bab3;
+
+  --destructive: #f2555a;
+  --destructive-foreground: #ffffff;
+  --success: #21c58c;
+  --success-foreground: #071912;
+  --warning: #f2b24c;
+  --warning-foreground: #1c1400;
+  --info: #4da3ea;
+  --info-foreground: #04141f;
+
+  --border: #26443d;
+  --input: #26443d;
+  --ring: #2dd4bf;
+
+  --sidebar: #050b09;
+  --sidebar-foreground: #c5d3cf;
+  --sidebar-muted-foreground: #7a8f86;
+  --sidebar-active: #ffffff;
+  --sidebar-active-bg: #142520;
+  --sidebar-border: #101c19;
+  --sidebar-ring: #2dd4bf;
+
+  --chart-1: #2dd4bf;
+  --chart-2: #4da3ea;
+  --chart-3: #21c58c;
+  --chart-4: #f2b24c;
+  --chart-5: #f2555a;
+
+  --brand-soft: #5eead4;
+  --brand-from: #2dd4bf;
+  --brand-via: #5eead4;
+  --brand-to: #a7f3d0;
+  --scrim: #060e0b;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-bg: var(--sidebar-active-bg);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-from: var(--brand-from);
+  --color-brand-via: var(--brand-via);
+  --color-brand-to: var(--brand-to);
+  --color-brand-glow: var(--brand-glow);
+  --color-brand-deep: var(--brand-deep);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "tnum" 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.04), 0 8px 24px -8px hsl(var(--shadow-color) / 0.1);
+  }
+  .shadow-lift {
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.6) inset, 0 2px 4px hsl(var(--shadow-color) / 0.04),
+      0 24px 48px -16px hsl(var(--shadow-color) / 0.16);
+  }
+  .ease-spring {
+    transition-timing-function: var(--ease-spring);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+/* Progress rings / gauges draw in once on mount. The element sets
+   --ring-from (its empty dash offset) and its final stroke-dashoffset inline. */
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-from);
+  }
+}
+
+.ring-draw {
+  animation: ring-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-draw {
+    animation: none;
+  }
+}
+
+/* Study games (Blast, Bong bóng): every looping motion is a CSS animation on
+   transform/opacity so it runs on the compositor instead of re-rendering React
+   every frame. One-shot effects (explosions, shakes) stay in framer-motion. */
+@keyframes game-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.game-twinkle {
+  animation: game-twinkle 3.2s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes asteroid-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(2deg);
+  }
+}
+.asteroid-float {
+  animation: asteroid-float 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* The lane wrapper is as tall as the arena: translating it by its own height
+   carries the bubble from just below the arena to above it. */
+@keyframes bubble-rise {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, -32%, 0);
+  }
+}
+.bubble-rise {
+  animation: bubble-rise linear both;
+  will-change: transform;
+}
+@keyframes bubble-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, 0, 0);
+  }
+}
+.bubble-sway {
+  animation: bubble-sway 3.2s ease-in-out infinite;
+}
+.game-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-twinkle,
+  .asteroid-float,
+  .bubble-sway {
+    animation: none;
+  }
+  /* Bubbles stay put mid-arena instead of rising; the timer still runs. */
+  .bubble-rise {
+    animation: none;
+    transform: translate3d(0, 45%, 0);
+  }
+}
+
+/* Gentle, continuous idle motion for the study mascot — small amplitude and
+   slow, so it reads as "alive" without being distracting. */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.mascot-float {
+  animation: mascot-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float {
+    animation: none;
+  }
+}
+
+/* Ambient gradient drift for the dashboard hero — noticeably alive on a
+   normal glance (fast enough to catch, four color stops so the traveling
+   position visibly sweeps through distinct hues, not just a faint shimmer). */
+@keyframes hero-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-ambient {
+  background-image: linear-gradient(120deg, var(--ambient-1), var(--ambient-2), var(--ambient-3), var(--ambient-4), var(--ambient-1));
+  background-size: 400% 400%;
+  animation: hero-gradient-shift 9s ease-in-out infinite;
+}
+
+@keyframes hero-blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(36px, -28px) scale(1.35);
+  }
+}
+
+.hero-blob {
+  animation: hero-blob-drift 8s ease-in-out infinite;
+}
+
+/* Pulsing glow for "lit up" accents (streak flame, level-up moments). */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 9px currentColor);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 2.2s ease-in-out infinite;
+}
+
+/* Pulsing blue background glow — for a nav button that should read as "lit
+   up"/attention-grabbing (Quick Study), distinct from glow-pulse's
+   currentColor drop-shadow which is meant for small icons, not a filled
+   button background. */
+@keyframes button-glow-blue {
+  0%,
+  100% {
+    box-shadow: 0 0 8px -1px rgba(59, 130, 246, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 18px 3px rgba(59, 130, 246, 0.9);
+  }
+}
+
+.glow-pulse-blue {
+  animation: button-glow-blue 2s ease-in-out infinite;
+}
+
+/* Same idea as button-glow-blue but in the brand primary color — for CTAs
+   inside primary-colored surfaces (e.g. the welcome-offer popup) where a
+   blue glow would clash. */
+@keyframes button-glow-primary {
+  0%,
+  100% {
+    box-shadow: 0 0 10px -1px color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 22px 4px color-mix(in oklab, var(--primary) 90%, transparent);
+  }
+}
+
+.glow-pulse-primary {
+  animation: button-glow-primary 2s ease-in-out infinite;
+}
+
+/* Pulsing glow around a popup/dialog's own border — every popup on the
+   site (shared Dialog primitive + driver.js tour popovers), distinct from
+   button-glow-primary which lights up a button's fill, not a card's edge. */
+@keyframes popup-frame-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent),
+      0 0 14px 0 color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 75%, transparent),
+      0 0 26px 3px color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+}
+
+.popup-glow-frame {
+  animation: popup-frame-glow 2.4s ease-in-out infinite;
+}
+
+/* Slow clockwise drift for a conic "spotlight" ring behind the offer badge —
+   distinct from hero-blob (which drifts position); this rotates in place. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+/* Mascot bubble: pops in, holds, then fades itself out — purely CSS-driven
+   (no JS timer/setState) so it can auto-collapse without risking permanently
+   covering page content. Re-keying the element (per state/message) restarts
+   the whole cycle, which is what makes the mascot feel like it's proactively
+   "popping up" rather than sitting in a fixed open/closed toggle. */
+@keyframes mascot-bubble-auto {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  16% {
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}
+
+.mascot-bubble-auto {
+  animation: mascot-bubble-auto 8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Attention-grabbing bounce for the avatar itself when it has something new
+   to say — a couple of quick hops, then settles back into mascot-float. */
+@keyframes mascot-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-10px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  55% {
+    transform: translateY(-5px);
+  }
+  70% {
+    transform: translateY(0);
+  }
+}
+
+.mascot-jump {
+  animation: mascot-jump 0.9s ease-out 2;
+}
+
+/* A gentler "don't forget" wiggle for the reminder state — distinct from
+   the celebratory mascot-jump bounce so success/encouraging and reminder
+   read differently at a glance even though the mascot's face can't change
+   expression. */
+@keyframes mascot-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20%,
+  60% {
+    transform: rotate(-8deg);
+  }
+  40%,
+  80% {
+    transform: rotate(8deg);
+  }
+}
+
+.mascot-shake {
+  animation: mascot-shake 0.6s ease-in-out 2;
+}
+
+@keyframes notify-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.75;
+  }
+}
+
+.notify-dot {
+  animation: notify-dot-pulse 1.6s ease-in-out infinite;
+}
+
+/* XP shop item frames (XpShopItemVisual): an outer track of orbiting
+   glyph icons per item, spinning around the avatar — reversed/slower on a
+   second inner track for higher-rarity items, so rarity reads as "more
+   motion" rather than just a different badge color. */
+@keyframes spin-reverse-slow {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.spin-reverse-slow {
+  animation: spin-reverse-slow 9s linear infinite;
+}
+
+@keyframes particle-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.particle-twinkle {
+  animation: particle-twinkle 1.8s ease-in-out infinite;
+}
+
+/* Slow hue drift for the rarest (Mythic) item rings — an aurora-like shimmer
+   distinct from the plain rotation every other rarity gets. */
+@keyframes ring-hue-shift {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(35deg);
+  }
+}
+
+.ring-hue-shift {
+  animation: ring-hue-shift 4s ease-in-out infinite;
+}
+
+/* XP shop "scene" frames (XpShopSceneFrames): a handful of reusable motion
+ * primitives shared across the illustrated per-theme frames (Ocean Waves,
+ * Tropical Coconut, Royal Crown, Zen Bamboo, Sakura Garden, Campfire) —
+ * each theme composes these with its own shapes/colors/timing (via
+ * animation-duration/-delay) rather than every theme defining its own
+ * one-off keyframes. */
+
+/* Wave crests bobbing (Ocean Waves) and bubbles/embers rising+fading
+ * (Ocean Waves, Campfire) are different enough in motion to need their own
+ * keyframes, but both stay tiny/generic so any element can use them. */
+@keyframes wave-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.wave-bob {
+  animation: wave-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes rise-fade {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-14px) scale(1.05);
+    opacity: 0;
+  }
+}
+.rise-fade {
+  animation: rise-fade 2.6s ease-in infinite;
+}
+
+/* Pivoted sway (a palm frond or a static accent leaf swaying in a breeze) —
+ * pair with an inline `transform-origin` on the element itself so the pivot
+ * sits at the shape's own base, not its center. */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.sway {
+  animation: sway 3s ease-in-out infinite;
+}
+
+/* A leaf/petal falling past the frame: drifts down, sways side to side, and
+ * fades in/out at the loop's ends so it never visibly "pops." Distance is a
+ * custom property (not a %, which for `translate` resolves against the
+ * tiny leaf's own box, not the frame) — set `--fall-distance` inline per
+ * instance to scale with the frame's size. */
+@keyframes fall-drift {
+  0% {
+    transform: translate(0, calc(-1 * var(--fall-distance, 40px))) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(6px, 0) rotate(180deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-4px, var(--fall-distance, 40px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+.fall-drift {
+  animation: fall-drift 4.5s ease-in-out infinite;
+}
+
+/* Slow vertical float (a crown hovering above its frame). */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.float-y {
+  animation: float-y 2.8s ease-in-out infinite;
+}
+
+/* Diagonal highlight sweeping across a metallic ring (Royal Crown). */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -150% -150%;
+  }
+  100% {
+    background-position: 150% 150%;
+  }
+}
+.shimmer-sweep {
+  background-size: 250% 250%;
+  animation: shimmer-sweep 2.6s linear infinite;
+}
+
+/* Very subtle "breathing" pulse for a frame that should feel calm/alive
+ * without spinning (Zen Bamboo). */
+@keyframes ring-bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+.ring-bounce {
+  animation: ring-bounce 2.4s ease-in-out infinite;
+}
+
+/* Campfire flame flicker — scale+skew jitter reads as "fire", a plain pulse
+ * doesn't. */
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  30% {
+    transform: scaleY(1.12) skewX(-3deg);
+  }
+  60% {
+    transform: scaleY(0.94) skewX(2deg);
+  }
+}
+.flame-flicker {
+  animation: flame-flicker 0.9s ease-in-out infinite;
+}
+
+@keyframes drift-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+.drift-x {
+  animation: drift-x 4.2s ease-in-out infinite;
+}
+
+@keyframes bolt-flash {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+  4% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  8% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+  74% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+.bolt-flash {
+  animation: bolt-flash 2.6s ease-in-out infinite;
+}
+
+@keyframes wisp-drift {
+  0% {
+    transform: translate(0, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  55% {
+    transform: translate(5px, -10px) scale(1);
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-4px, -20px) scale(1.1);
+    opacity: 0;
+  }
+}
+.wisp-drift {
+  animation: wisp-drift 3.8s ease-in-out infinite;
+}
+
+@keyframes portal-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+.portal-pulse {
+  animation: portal-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes aurora-wave {
+  0%,
+  100% {
+    transform: translateX(-5px) scaleY(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(5px) scaleY(1.18);
+    opacity: 0.9;
+  }
+}
+.aurora-wave {
+  animation: aurora-wave 4.5s ease-in-out infinite;
+}
+
+/* A star streaking diagonally across the frame, mostly invisible between
+ * streaks (Starforged Halo) — same "long dark gap, quick event" shape as
+ * bolt-flash, just a straight translate instead of a scale flash. */
+@keyframes meteor-streak {
+  0%,
+  82%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  87% {
+    opacity: 1;
+  }
+  97% {
+    transform: translate(20px, 12px);
+    opacity: 0;
+  }
+}
+.meteor-streak {
+  animation: meteor-streak 3.4s ease-in infinite;
+}
+
+@keyframes bloom-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.3);
+  }
+}
+.bloom-pulse {
+  animation: bloom-pulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient,
+  .hero-blob,
+  .glow-pulse,
+  .glow-pulse-blue,
+  .glow-pulse-primary,
+  .popup-glow-frame,
+  .spin-slow,
+  .spin-reverse-slow,
+  .particle-twinkle,
+  .ring-hue-shift,
+  .wave-bob,
+  .rise-fade,
+  .sway,
+  .fall-drift,
+  .float-y,
+  .shimmer-sweep,
+  .ring-bounce,
+  .flame-flicker,
+  .drift-x,
+  .bolt-flash,
+  .wisp-drift,
+  .portal-pulse,
+  .aurora-wave,
+  .meteor-streak,
+  .bloom-pulse,
+  .mascot-bubble-auto,
+  .mascot-jump,
+  .mascot-shake,
+  .notify-dot {
+    animation: none;
+  }
+}
+
+/* Secure Privacy's (see layout.tsx) persistent "reopen cookie settings"
+   trust badge — a small floating icon it injects after consent is given.
+   Hidden per product decision; #sp-widget is the fixed host id the vendor's
+   own script uses (confirmed from cmp.secureprivacy.ai/secure-privacy-v2.js,
+   which exposes an equivalent sp.hideTrustWidget() targeting the same id),
+   not something specific to this app. Note: with no other visible entry
+   point, users lose the obvious way to reopen cookie preferences later. */
+#sp-widget {
+  display: none !important;
+}
+
+/* Onboarding-tour (driver.js) popover — restyled to match this app's card
+   look (rounded-2xl, shadow-soft, theme-aware surface colors) instead of
+   driver.js's plain white default, which clashed against dark mode. */
+.toeic-tour-popover.driver-popover {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.04), 0 8px 28px -6px hsl(var(--shadow-color) / 0.25);
+  padding: 18px;
+  max-width: 340px;
+  /* Some steps (e.g. the icon-cluster one) carry enough content to exceed
+     short viewports — cap the popover itself and let it scroll instead of
+     overflowing off-screen with no way to reach the rest. */
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  font-family: var(--font-sans, inherit);
+  animation: popup-frame-glow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toeic-tour-popover.driver-popover {
+    animation: none;
+  }
+}
+
+.toeic-tour-popover .driver-popover-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--popover-foreground);
+}
+
+.toeic-tour-popover .driver-popover-description {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.toeic-tour-popover .driver-popover-progress-text {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.toeic-tour-popover .driver-popover-footer-btn {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--foreground);
+  font-weight: 500;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+
+.toeic-tour-popover .driver-popover-footer-btn:hover,
+.toeic-tour-popover .driver-popover-footer-btn:focus {
+  background-color: var(--muted);
+}
+
+.toeic-tour-popover .driver-popover-next-btn {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.toeic-tour-popover .driver-popover-next-btn:hover,
+.toeic-tour-popover .driver-popover-next-btn:focus {
+  background-color: var(--primary-hover, var(--primary));
+}
+
+.toeic-tour-popover .driver-popover-close-btn {
+  color: var(--muted-foreground);
+}
+
+.toeic-tour-popover .driver-popover-close-btn:hover,
+.toeic-tour-popover .driver-popover-close-btn:focus {
+  color: var(--foreground);
+}
+
+.toeic-tour-popover .driver-popover-arrow-side-left {
+  border-right-color: var(--popover);
+}
+.toeic-tour-popover .driver-popover-arrow-side-right {
+  border-left-color: var(--popover);
+}
+.toeic-tour-popover .driver-popover-arrow-side-top {
+  border-bottom-color: var(--popover);
+}
+.toeic-tour-popover .driver-popover-arrow-side-bottom {
+  border-top-color: var(--popover);
+}
+
+
+/* ------------------------------------------------------------------
+   XP shop avatar frames (FrameShell in xp-shop-scene-frames.tsx) and the
+   shop card stage. Only transform/opacity/filter and one registered
+   custom property are animated.
+   ------------------------------------------------------------------ */
+@property --frame-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes frame-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.frame-spin {
+  animation: frame-spin 6s linear infinite;
+}
+.frame-spin-rev {
+  animation: frame-spin 14s linear infinite reverse;
+}
+
+/* Iridescent halo for Mythic frames. */
+@keyframes frame-prism {
+  to {
+    filter: hue-rotate(360deg) blur(var(--prism-blur, 4px));
+  }
+}
+.frame-prism {
+  animation:
+    frame-spin 5s linear infinite,
+    frame-prism 7s linear infinite;
+}
+
+@keyframes frame-aura {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+.frame-aura {
+  animation: frame-aura 3.6s ease-in-out infinite;
+}
+
+/* A diagonal glint across the avatar glass: once on card hover, looping on
+   the top tiers. */
+@keyframes frame-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    transform: translateX(130%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+.frame-sweep {
+  opacity: 0;
+}
+.group:hover .frame-sweep {
+  animation: frame-sweep 1.1s ease-out;
+}
+.frame-sweep.is-loop,
+.group:hover .frame-sweep.is-loop {
+  animation: frame-sweep 3.8s ease-in-out infinite;
+}
+
+/* Card stage: slow light rays behind top-tier frames and motes rising. */
+.stage-rays {
+  animation: frame-spin 28s linear infinite;
+}
+@keyframes stage-mote {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px) scale(1);
+    opacity: 0;
+  }
+}
+.stage-mote {
+  animation: stage-mote 4.5s ease-out infinite;
+}
+
+/* Rotating gradient border for Legendary/Mythic cards. */
+@keyframes border-spin {
+  to {
+    --frame-angle: 360deg;
+  }
+}
+.rarity-border-spin {
+  animation: border-spin 6s linear infinite;
+}
+
+/* Hover sheen sliding across a whole shop card. */
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.card-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Motion used by individual frame scenes. */
+@keyframes frame-ripple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.frame-ripple {
+  animation: frame-ripple 2.6s ease-out infinite;
+}
+@keyframes bee-wing {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.3);
+  }
+}
+.bee-wing {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: bee-wing 0.18s linear infinite;
+}
+@keyframes honey-drip {
+  0%,
+  30% {
+    transform: translateY(0) scaleY(0.6);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16px) scaleY(1);
+    opacity: 0;
+  }
+}
+.honey-drip {
+  animation: honey-drip 3.2s ease-in infinite;
+}
+@keyframes lantern-rise {
+  0% {
+    transform: translate(0, 10px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(4px, -22px);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-3px, -52px);
+    opacity: 0;
+  }
+}
+.lantern-rise {
+  animation: lantern-rise 6s ease-in-out infinite;
+}
+@keyframes wing-flap {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(var(--flap, -14deg));
+  }
+}
+.wing-flap {
+  animation: wing-flap 2.4s ease-in-out infinite;
+}
+@keyframes jelly-pulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-6px) scale(0.9, 1.1);
+  }
+  70% {
+    transform: translateY(-3px) scale(1.06, 0.94);
+  }
+}
+.jelly-pulse {
+  transform-origin: top center;
+  animation: jelly-pulse 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-spin,
+  .frame-spin-rev,
+  .frame-prism,
+  .frame-aura,
+  .frame-sweep,
+  .frame-sweep.is-loop,
+  .group:hover .frame-sweep,
+  .stage-rays,
+  .stage-mote,
+  .rarity-border-spin,
+  .frame-ripple,
+  .bee-wing,
+  .honey-drip,
+  .lantern-rise,
+  .wing-flap,
+  .jelly-pulse {
+    animation: none;
+  }
+  .card-sheen::after {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Live theme palettes. AppShell puts data-site-theme on its root (and on
+   <html>, for portalled dialogs/popovers). Every theme except the default
+   lily-pond-cat, whose teal is the base palette above, swaps the whole UI
+   to colors picked from its scene. Each theme sets only --t-* seeds per
+   mode; the shared blocks below derive the real tokens from them.
+   ------------------------------------------------------------------ */
+
+[data-site-theme="aurora"] {
+  --ambient-1: #3730a3;
+  --ambient-2: #6d28d9;
+  --ambient-3: #1d4ed8;
+  --ambient-4: #7c3aed;
+}
+:root:not(.dark) [data-site-theme="aurora"],
+:root:not(.dark)[data-site-theme="aurora"] {
+  --t-bg: #eceefb;
+  --t-card: #ffffff;
+  --t-sidebar: #f1f2fd;
+  --t-primary: #4f46e5;
+  --t-primary-fg: #ffffff;
+  --t-hover: #4338ca;
+  --t-soft: #4338ca;
+  --t-from: #4f46e5;
+  --t-via: #7c3aed;
+  --t-to: #2563eb;
+  --t-glow: #a5b4fc;
+  --t-deep: #6366f1;
+  --t-scrim: #f6f7fe;
+  --scene-from: #eef0fd;
+  --scene-to: #dfe3fa;
+}
+.dark [data-site-theme="aurora"],
+.dark[data-site-theme="aurora"] {
+  --t-bg: #0a0b1c;
+  --t-card: #14162e;
+  --t-sidebar: #07081a;
+  --t-primary: #8b9cff;
+  --t-primary-fg: #0b0d2b;
+  --t-hover: #aab6ff;
+  --t-soft: #b4bfff;
+  --t-from: #8b9cff;
+  --t-via: #a78bfa;
+  --t-to: #7dd3fc;
+  --t-glow: #a5b4fc;
+  --t-deep: #6366f1;
+  --t-scrim: #090a1c;
+}
+
+[data-site-theme="torii-sunset"] {
+  --ambient-1: #7a2e5c;
+  --ambient-2: #c2456b;
+  --ambient-3: #e07a4a;
+  --ambient-4: #5b2a6e;
+}
+:root:not(.dark) [data-site-theme="torii-sunset"],
+:root:not(.dark)[data-site-theme="torii-sunset"] {
+  --t-bg: #f8ecef;
+  --t-card: #ffffff;
+  --t-sidebar: #fbf1f3;
+  --t-primary: #c23a5e;
+  --t-primary-fg: #ffffff;
+  --t-hover: #a32e4e;
+  --t-soft: #a32e4e;
+  --t-from: #c23a5e;
+  --t-via: #e0703f;
+  --t-to: #e89a3c;
+  --t-glow: #ffb4c2;
+  --t-deep: #e8577a;
+  --t-scrim: #fdf5f7;
+  --scene-from: #fbeef0;
+  --scene-to: #f6dcd8;
+}
+.dark [data-site-theme="torii-sunset"],
+.dark[data-site-theme="torii-sunset"] {
+  --t-bg: #140c16;
+  --t-card: #221424;
+  --t-sidebar: #0e080f;
+  --t-primary: #ff8fa3;
+  --t-primary-fg: #2a0a12;
+  --t-hover: #ffb1c0;
+  --t-soft: #ffb4c2;
+  --t-from: #ff8fa3;
+  --t-via: #ffb37a;
+  --t-to: #ffd9a8;
+  --t-glow: #ffb4c2;
+  --t-deep: #e8577a;
+  --t-scrim: #120a13;
+}
+
+[data-site-theme="rainy-living-room"] {
+  --ambient-1: #2c4466;
+  --ambient-2: #3b5a80;
+  --ambient-3: #22344f;
+  --ambient-4: #4a6a8f;
+}
+:root:not(.dark) [data-site-theme="rainy-living-room"],
+:root:not(.dark)[data-site-theme="rainy-living-room"] {
+  --t-bg: #e9eef4;
+  --t-card: #ffffff;
+  --t-sidebar: #eff3f8;
+  --t-primary: #33618f;
+  --t-primary-fg: #ffffff;
+  --t-hover: #284e74;
+  --t-soft: #284e74;
+  --t-from: #33618f;
+  --t-via: #4f7fb5;
+  --t-to: #c08a3e;
+  --t-glow: #b3cfee;
+  --t-deep: #4f7fb5;
+  --t-scrim: #f4f7fa;
+  --scene-from: #edf2f7;
+  --scene-to: #dbe4ee;
+}
+.dark [data-site-theme="rainy-living-room"],
+.dark[data-site-theme="rainy-living-room"] {
+  --t-bg: #0b1018;
+  --t-card: #141c28;
+  --t-sidebar: #080c13;
+  --t-primary: #8ab4e0;
+  --t-primary-fg: #0a1626;
+  --t-hover: #a9c8ea;
+  --t-soft: #b3cfee;
+  --t-from: #8ab4e0;
+  --t-via: #a9c8ea;
+  --t-to: #f2c98a;
+  --t-glow: #b3cfee;
+  --t-deep: #4f7fb5;
+  --t-scrim: #0a0f17;
+}
+
+[data-site-theme="tokyo-rain-desk"] {
+  --ambient-1: #1b2a6b;
+  --ambient-2: #7a1f6b;
+  --ambient-3: #0e5a7a;
+  --ambient-4: #3a1f7a;
+}
+:root:not(.dark) [data-site-theme="tokyo-rain-desk"],
+:root:not(.dark)[data-site-theme="tokyo-rain-desk"] {
+  --t-bg: #e8edf8;
+  --t-card: #ffffff;
+  --t-sidebar: #eef1fa;
+  --t-primary: #0b7fa8;
+  --t-primary-fg: #ffffff;
+  --t-hover: #086a8c;
+  --t-soft: #086a8c;
+  --t-from: #0b7fa8;
+  --t-via: #6d4bd1;
+  --t-to: #d4317a;
+  --t-glow: #8fe6ff;
+  --t-deep: #ff5c9d;
+  --t-scrim: #f4f6fc;
+  --scene-from: #edf1fb;
+  --scene-to: #dde3f5;
+}
+.dark [data-site-theme="tokyo-rain-desk"],
+.dark[data-site-theme="tokyo-rain-desk"] {
+  --t-bg: #070a17;
+  --t-card: #0f1428;
+  --t-sidebar: #05070f;
+  --t-primary: #4fd8ff;
+  --t-primary-fg: #031824;
+  --t-hover: #8be6ff;
+  --t-soft: #8fe6ff;
+  --t-from: #4fd8ff;
+  --t-via: #a78bfa;
+  --t-to: #ff6fb1;
+  --t-glow: #8fe6ff;
+  --t-deep: #ff5c9d;
+  --t-scrim: #060914;
+}
+
+[data-site-theme="attic-tokyo-view"] {
+  --ambient-1: #3b2f63;
+  --ambient-2: #6b4a2a;
+  --ambient-3: #2a2650;
+  --ambient-4: #7a5a2e;
+}
+:root:not(.dark) [data-site-theme="attic-tokyo-view"],
+:root:not(.dark)[data-site-theme="attic-tokyo-view"] {
+  --t-bg: #f3efe6;
+  --t-card: #ffffff;
+  --t-sidebar: #f7f3ea;
+  --t-primary: #9a6512;
+  --t-primary-fg: #ffffff;
+  --t-hover: #7f530e;
+  --t-soft: #7f530e;
+  --t-from: #9a6512;
+  --t-via: #b9692a;
+  --t-to: #6a55b8;
+  --t-glow: #f6d593;
+  --t-deep: #d99a3e;
+  --t-scrim: #faf7f0;
+  --scene-from: #f6f1e6;
+  --scene-to: #ece2cf;
+}
+.dark [data-site-theme="attic-tokyo-view"],
+.dark[data-site-theme="attic-tokyo-view"] {
+  --t-bg: #0e0c19;
+  --t-card: #1a172b;
+  --t-sidebar: #0a0913;
+  --t-primary: #f0c26b;
+  --t-primary-fg: #241703;
+  --t-hover: #f6d593;
+  --t-soft: #f6d593;
+  --t-from: #f0c26b;
+  --t-via: #f3a76a;
+  --t-to: #c9b8ff;
+  --t-glow: #f6d593;
+  --t-deep: #d99a3e;
+  --t-scrim: #0d0b17;
+}
+
+[data-site-theme="balcony-night"] {
+  --ambient-1: #3b2a7a;
+  --ambient-2: #5b2a8a;
+  --ambient-3: #2a2a6e;
+  --ambient-4: #7a3a8a;
+}
+:root:not(.dark) [data-site-theme="balcony-night"],
+:root:not(.dark)[data-site-theme="balcony-night"] {
+  --t-bg: #f0ecfa;
+  --t-card: #ffffff;
+  --t-sidebar: #f4f1fc;
+  --t-primary: #6d3fd1;
+  --t-primary-fg: #ffffff;
+  --t-hover: #5a32b0;
+  --t-soft: #5a32b0;
+  --t-from: #6d3fd1;
+  --t-via: #a23fc2;
+  --t-to: #c98a12;
+  --t-glow: #d7c3ff;
+  --t-deep: #8b5cf6;
+  --t-scrim: #f8f6fe;
+  --scene-from: #f3f0fc;
+  --scene-to: #e5def7;
+}
+.dark [data-site-theme="balcony-night"],
+.dark[data-site-theme="balcony-night"] {
+  --t-bg: #0d0a1e;
+  --t-card: #191433;
+  --t-sidebar: #090717;
+  --t-primary: #c3a6ff;
+  --t-primary-fg: #1c0f3d;
+  --t-hover: #d7c3ff;
+  --t-soft: #d7c3ff;
+  --t-from: #c3a6ff;
+  --t-via: #e9b6ff;
+  --t-to: #ffd479;
+  --t-glow: #d7c3ff;
+  --t-deep: #8b5cf6;
+  --t-scrim: #0c091c;
+}
+
+[data-site-theme="jungle-view"] {
+  --ambient-1: #2f5a26;
+  --ambient-2: #4a6e1f;
+  --ambient-3: #1f4a2f;
+  --ambient-4: #6e7a22;
+}
+:root:not(.dark) [data-site-theme="jungle-view"],
+:root:not(.dark)[data-site-theme="jungle-view"] {
+  --t-bg: #ecf2e6;
+  --t-card: #ffffff;
+  --t-sidebar: #f1f6ec;
+  --t-primary: #4d7c1f;
+  --t-primary-fg: #ffffff;
+  --t-hover: #3f6719;
+  --t-soft: #3f6719;
+  --t-from: #4d7c1f;
+  --t-via: #7a8a1a;
+  --t-to: #b8761f;
+  --t-glow: #c3e79c;
+  --t-deep: #5e9e3a;
+  --t-scrim: #f6f9f2;
+  --scene-from: #eef4e8;
+  --scene-to: #dde9d0;
+}
+.dark [data-site-theme="jungle-view"],
+.dark[data-site-theme="jungle-view"] {
+  --t-bg: #0a110b;
+  --t-card: #142016;
+  --t-sidebar: #070c08;
+  --t-primary: #a6d86e;
+  --t-primary-fg: #142406;
+  --t-hover: #c0e695;
+  --t-soft: #c3e79c;
+  --t-from: #a6d86e;
+  --t-via: #d9d36a;
+  --t-to: #f2b45a;
+  --t-glow: #c3e79c;
+  --t-deep: #5e9e3a;
+  --t-scrim: #09100a;
+}
+
+[data-site-theme="pixel-cottage"] {
+  --ambient-1: #6e3a1f;
+  --ambient-2: #8a4a26;
+  --ambient-3: #5a3a1a;
+  --ambient-4: #a0582c;
+}
+:root:not(.dark) [data-site-theme="pixel-cottage"],
+:root:not(.dark)[data-site-theme="pixel-cottage"] {
+  --t-bg: #f6eee6;
+  --t-card: #ffffff;
+  --t-sidebar: #f9f3ec;
+  --t-primary: #b5501f;
+  --t-primary-fg: #ffffff;
+  --t-hover: #96421a;
+  --t-soft: #96421a;
+  --t-from: #b5501f;
+  --t-via: #c98a12;
+  --t-to: #5e8f2f;
+  --t-glow: #f7b48a;
+  --t-deep: #d0673a;
+  --t-scrim: #fbf7f2;
+  --scene-from: #f8f0e6;
+  --scene-to: #efdfcc;
+}
+.dark [data-site-theme="pixel-cottage"],
+.dark[data-site-theme="pixel-cottage"] {
+  --t-bg: #140e0a;
+  --t-card: #221812;
+  --t-sidebar: #0e0907;
+  --t-primary: #f2955f;
+  --t-primary-fg: #2a1206;
+  --t-hover: #f7b285;
+  --t-soft: #f7b48a;
+  --t-from: #f2955f;
+  --t-via: #f4bf5a;
+  --t-to: #9fd17a;
+  --t-glow: #f7b48a;
+  --t-deep: #d0673a;
+  --t-scrim: #120c09;
+}
+
+:root:not(.dark) [data-site-theme]:not([data-site-theme="lily-pond-cat"]),
+:root:not(.dark)[data-site-theme]:not([data-site-theme="lily-pond-cat"]) {
+  --t-fg: color-mix(in oklab, var(--t-primary) 12%, #0e0e14);
+  --muted-foreground: color-mix(in oklab, var(--t-fg) 72%, var(--t-card));
+}
+.dark [data-site-theme]:not([data-site-theme="lily-pond-cat"]),
+.dark[data-site-theme]:not([data-site-theme="lily-pond-cat"]) {
+  --t-fg: color-mix(in oklab, var(--t-primary) 6%, #f3f3f7);
+  --muted-foreground: color-mix(in oklab, var(--t-fg) 66%, var(--t-card));
+}
+[data-site-theme]:not([data-site-theme="lily-pond-cat"]) {
+  --background: var(--t-bg);
+  --foreground: var(--t-fg);
+  --card: var(--t-card);
+  --card-foreground: var(--t-fg);
+  --popover: var(--t-card);
+  --popover-foreground: var(--t-fg);
+  --primary: var(--t-primary);
+  --primary-foreground: var(--t-primary-fg);
+  --primary-hover: var(--t-hover);
+  --secondary: color-mix(in oklab, var(--t-primary) 14%, var(--t-card));
+  --secondary-foreground: var(--t-soft);
+  --accent: color-mix(in oklab, var(--t-primary) 18%, var(--t-card));
+  --accent-foreground: var(--t-soft);
+  --muted: color-mix(in oklab, var(--t-primary) 7%, var(--t-card));
+  --border: color-mix(in oklab, var(--t-primary) 20%, var(--t-card));
+  --input: color-mix(in oklab, var(--t-primary) 24%, var(--t-card));
+  --ring: var(--t-primary);
+  --sidebar: var(--t-sidebar);
+  --sidebar-foreground: color-mix(in oklab, var(--t-fg) 80%, var(--t-sidebar));
+  --sidebar-muted-foreground: color-mix(in oklab, var(--t-fg) 55%, var(--t-sidebar));
+  --sidebar-active-bg: color-mix(in oklab, var(--t-primary) 16%, var(--t-sidebar));
+  --sidebar-border: color-mix(in oklab, var(--t-primary) 12%, var(--t-sidebar));
+  --sidebar-ring: var(--t-primary);
+  --chart-1: var(--t-primary);
+  --brand-soft: var(--t-soft);
+  --brand-from: var(--t-from);
+  --brand-via: var(--t-via);
+  --brand-to: var(--t-to);
+  --brand-glow: var(--t-glow);
+  --brand-deep: var(--t-deep);
+  --scrim: var(--t-scrim);
+}
+
+/* Analytics page motion. Each answers an action or plays once on load. */
+@keyframes an-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes an-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes an-step-reveal {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes an-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.6); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes an-float {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-5px); }
+}
+@keyframes an-ring {
+  from { stroke-dashoffset: var(--an-ring-full); }
+}
+.an-enter { animation: an-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.an-bar { transform-origin: left; animation: an-grow-x 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.an-step { animation: an-step-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--an-i, 0) * 70ms); }
+.an-mascot { animation: an-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both, an-float 3.6s ease-in-out 1.2s infinite; }
+.an-ring { animation: an-ring 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.an-lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.an-lift:hover { transform: translateY(-2px); box-shadow: 0 2px 4px hsl(var(--shadow-color) / 0.05), 0 14px 30px -12px hsl(var(--shadow-color) / 0.22); }
+/* Bloom heatmap: scored cells are raised 3D tiles, empty ones are recessed wells. --tile is the status colour. */
+@keyframes an-tile-in {
+  from { opacity: 0; transform: perspective(500px) rotateX(-75deg) translateY(10px); }
+}
+@keyframes an-tile-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); }
+  50% { opacity: 0.75; box-shadow: 0 0 14px 3px color-mix(in srgb, var(--primary) 35%, transparent); }
+}
+.an-tile {
+  --tile: var(--muted-foreground);
+  position: relative;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--tile) 24%, var(--card)), color-mix(in srgb, var(--tile) 12%, var(--card)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 4px 0 color-mix(in srgb, var(--tile) 34%, var(--card)),
+    0 10px 16px -8px color-mix(in srgb, var(--tile) 55%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  /* backwards, not both: a held end transform would block the hover lift. */
+  animation: an-tile-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--an-i, 0) * 45ms);
+}
+.an-tile:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 7px 0 color-mix(in srgb, var(--tile) 34%, var(--card)),
+    0 18px 24px -10px color-mix(in srgb, var(--tile) 60%, transparent);
+}
+.an-tile[data-tone="green"] { --tile: var(--success); }
+.an-tile[data-tone="yellow"] { --tile: var(--warning); }
+.an-tile[data-tone="red"] { --tile: var(--destructive); }
+.an-tile[data-tone="inferred"] {
+  --tile: var(--success);
+  background-image:
+    repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--success) 14%, transparent) 5px 7px),
+    linear-gradient(180deg, color-mix(in srgb, var(--success) 12%, var(--card)), color-mix(in srgb, var(--success) 6%, var(--card)));
+}
+.an-well {
+  position: relative;
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.5);
+  animation: an-rise 0.4s ease backwards;
+  animation-delay: calc(var(--an-i, 0) * 45ms);
+}
+.an-frontier::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--primary);
+  border-radius: 0.8rem;
+  pointer-events: none;
+  animation: an-tile-glow 2.4s ease-in-out infinite;
+}
+/* Mini preview on the folded banner: tilted into an isometric board, flattens on hover. */
+.an-iso { transform: perspective(700px) rotateX(48deg) rotateZ(-28deg); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.an-iso:hover, details[open] .an-iso { transform: none; }
+.an-iso > span > span { box-shadow: 0 3px 0 rgb(0 0 0 / 0.14); }
+@media (prefers-reduced-motion: reduce) {
+  .an-tile, .an-well, .an-frontier::after { animation: none; }
+  .an-tile, .an-iso { transition: none; }
+  .an-tile:hover { transform: none; }
+}
+/* Browsers without ::details-content ignore this and just open instantly. */
+details.an-fold { interpolate-size: allow-keywords; }
+details.an-fold::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete; }
+details.an-fold[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .an-enter, .an-bar, .an-step, .an-mascot, .an-ring { animation: none; }
+  .an-lift { transition: none; }
+  .an-lift:hover { transform: none; }
+  details.an-fold::details-content { transition: none; }
+}
+
+/* Journey map (dashboard "Lộ trình học" card + /mentor/path): an
+   illustrated meadow in the spirit of a game level map. Every colour is
+   mixed from theme tokens, so it follows light/dark and every site theme:
+   grass and trees from --success (green in every theme), the road from
+   --primary (the theme's own colour), all blended toward --card so dark
+   mode gets a night meadow instead of a neon one. */
+.journey-scene {
+  --jm-ground-1: color-mix(in oklab, var(--success) 13%, var(--card));
+  --jm-ground-2: color-mix(in oklab, var(--success) 24%, var(--card));
+  --jm-speck: color-mix(in oklab, var(--success) 38%, var(--card));
+  --jm-tree: color-mix(in oklab, color-mix(in oklab, var(--success) 80%, #0f3b25) 85%, var(--card));
+  --jm-tree-light: color-mix(in oklab, var(--success) 60%, var(--card));
+  --jm-bush: color-mix(in oklab, var(--success) 46%, var(--card));
+  --jm-trunk: color-mix(in oklab, #8a5a3b 85%, var(--card));
+  --jm-rock: color-mix(in oklab, var(--muted-foreground) 42%, var(--card));
+  --jm-rock-light: color-mix(in oklab, var(--muted-foreground) 22%, var(--card));
+  --jm-roof: color-mix(in oklab, var(--destructive) 70%, var(--warning));
+  --jm-wall: color-mix(in oklab, var(--warning) 16%, var(--card));
+  --jm-flower: color-mix(in oklab, var(--warning) 80%, var(--card));
+  --jm-road: color-mix(in oklab, var(--primary) 42%, var(--card));
+  --jm-road-done: color-mix(in oklab, var(--primary) 82%, var(--card));
+  --jm-dash: #ffffff;
+  --jm-locked: color-mix(in oklab, var(--muted-foreground) 52%, var(--card));
+  --jm-locked-edge: color-mix(in oklab, var(--muted-foreground) 72%, var(--card));
+  --jm-flag: color-mix(in oklab, var(--foreground) 62%, var(--card));
+  background:
+    radial-gradient(circle at 1px 1px, var(--jm-speck) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(120% 60% at 100% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--jm-ground-1), var(--jm-ground-2));
+}
+.dark .journey-scene {
+  --jm-ground-1: color-mix(in oklab, var(--success) 9%, var(--card));
+  --jm-ground-2: color-mix(in oklab, var(--success) 15%, var(--card));
+  --jm-speck: color-mix(in oklab, var(--success) 24%, var(--card));
+  --jm-tree: color-mix(in oklab, var(--success) 42%, var(--card));
+  --jm-tree-light: color-mix(in oklab, var(--success) 28%, var(--card));
+  --jm-bush: color-mix(in oklab, var(--success) 24%, var(--card));
+  --jm-trunk: color-mix(in oklab, #8a5a3b 50%, var(--card));
+  --jm-wall: color-mix(in oklab, var(--warning) 22%, var(--card));
+  --jm-road: color-mix(in oklab, var(--primary) 26%, var(--card));
+  --jm-road-done: color-mix(in oklab, var(--primary) 70%, var(--card));
+  --jm-dash: rgb(255 255 255 / 0.4);
+  --jm-locked: color-mix(in oklab, var(--muted-foreground) 30%, var(--card));
+  --jm-locked-edge: color-mix(in oklab, var(--muted-foreground) 16%, var(--card));
+  --jm-flag: color-mix(in oklab, var(--foreground) 22%, var(--card));
+}

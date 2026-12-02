@@ -1,0 +1,419 @@
+{
+  "name": "TOEIC Mastery – Threads tự động (nội dung từ website)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10,19 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron-2x",
+      "name": "⏰ Cron – 2 lần/ngày",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trig",
+      "name": "🖱️ Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====== CẤU HÌNH – sửa ở đây ======\n// Token Threads và key Gemini KHÔNG để ở đây: chúng nằm trong Credentials của n8n.\nconst SITE_URL = 'https://toeicmastery.click';\n\n// Kiểu bài, chọn ngẫu nhiên mỗi lần chạy để feed không bị lặp.\nconst ANGLES = [\n  'Mẹo nhanh: 1 mẹo làm bài cụ thể, áp dụng được ngay',\n  'Lỗi sai hay gặp: chỉ ra 1 lỗi người học hay mắc và cách sửa',\n  'Mini quiz: 1 câu hỏi kiểu TOEIC Part 5 (4 đáp án A-D), đáp án và giải thích ngắn ở cuối bài',\n  '3 từ vựng: 3 từ/cụm từ hay gặp trong TOEIC, mỗi từ có nghĩa và 1 câu ví dụ ngắn',\n];\n\n// Tên thương hiệu khác: bài nào nhắc tới sẽ KHÔNG được đăng. Thêm tên vào đây khi cần.\nconst BLOCKED_BRANDS = [\n  // Không chặn \"prep\" đứng riêng: đó cũng là viết tắt của preposition và khung trả lời PREP.\n  'study4', 'prep\\\\.vn', 'dethitoeic', 'hochay', 'toeichanquoc', 'toeic hàn quốc', 'english mastery',\n  'mshoa', 'ms hoa', '\\\\bzim\\\\b', 'ielts fighter', 'tienganh123', 'elsa speak', 'duolingo',\n  'toeicmastery\\\\.vn',\n];\n\n// Trang KHÔNG đem đi quảng bá: đường dẫn chứa một trong các chữ này (web không dạy các kỹ năng/kỳ thi đó).\nconst SKIP_PATHS = ['speaking', 'writing', 'ielts', 'toefl', 'english-mastery'];\n\nreturn [{\n  json: {\n    SITE_URL,\n    angle: ANGLES[Math.floor(Math.random() * ANGLES.length)],\n    BLOCKED_BRANDS,\n    SKIP_PATHS,\n    timestamp: new Date().toISOString(),\n  },\n}];"
+      },
+      "id": "init-data",
+      "name": "⚙️ Cấu hình",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.SITE_URL }}/sitemap.xml",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "ToeicMasteryBot/1.0 (+n8n; https://toeicmastery.click)"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "fetch-sitemap",
+      "name": "🗺️ Đọc sitemap website",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Chọn 1 trang công khai của chính TOEIC Mastery từ sitemap.\n// Chỉ lấy trang khách chưa đăng nhập xem được: hướng dẫn, từ vựng, blog, thi thử miễn phí.\nconst init = $('⚙️ Cấu hình').first().json;\nconst xml = String($input.first().json.data || '');\nconst urls = [...xml.matchAll(/<loc>\\s*([^<\\s]+)\\s*<\\/loc>/g)].map((m) => m[1]);\n\nconst CONTENT = /^\\/(thi-thu-mien-phi$|(huong-dan|tu-vung|blog)\\/[^/]+$)/;\nconst candidates = urls.filter((u) => {\n  // Không dùng new URL(): sandbox Code node của n8n không có URL.\n  const path = u.replace(/^https?:\\/\\/[^/]+/, '').split(/[?#]/)[0];\n  return CONTENT.test(path) && !init.SKIP_PATHS.some((s) => path.toLowerCase().includes(s));\n});\nif (candidates.length === 0) {\n  throw new Error('Sitemap không có trang nội dung nào – kiểm tra ' + init.SITE_URL + '/sitemap.xml');\n}\n\n// Tránh đăng lại trang vừa dùng gần đây (lưu ở static data, chỉ có tác dụng khi workflow chạy theo lịch).\nconst store = $getWorkflowStaticData('global');\nconst recent = store.recentUrls || [];\nconst fresh = candidates.filter((u) => !recent.includes(u));\nconst pool = fresh.length > 0 ? fresh : candidates;\nconst pageUrl = pool[Math.floor(Math.random() * pool.length)];\n\nreturn [{ json: { ...init, pageUrl } }];"
+      },
+      "id": "pick-page",
+      "name": "🎯 Chọn trang để quảng bá",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.pageUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "ToeicMasteryBot/1.0 (+n8n; https://toeicmastery.click)"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "fetch-page",
+      "name": "🌐 Tải nội dung trang",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('🎯 Chọn trang để quảng bá').first().json;\nconst html = String($input.first().json.data || '');\n\nconst decode = (s) => s\n  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '\"')\n  .replace(/&#x27;|&#39;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>');\n\nconst titleMatch = html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i) || html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);\nconst pageTitle = decode((titleMatch ? titleMatch[1] : '').replace(/<[^>]+>/g, ' ')).replace(/\\s+/g, ' ').trim();\n\n// Chỉ lấy phần nội dung chính, bỏ menu/header/footer.\nconst mainMatch = html.match(/<main[\\s\\S]*?<\\/main>/i) || html.match(/<article[\\s\\S]*?<\\/article>/i);\nconst pageText = decode(String(mainMatch ? mainMatch[0] : html)\n  .replace(/<(script|style|nav|header|footer|svg)[\\s\\S]*?<\\/\\1>/gi, ' ')\n  .replace(/<[^>]+>/g, ' '))\n  .replace(/\\s+/g, ' ')\n  .trim()\n  .substring(0, 3500);\n\nif (pageText.length < 200) {\n  throw new Error('Không đọc được nội dung trang ' + prev.pageUrl + ' (quá ngắn) – không đăng bài.');\n}\n\nconst prompt = [\n  'Bạn viết bài cho tài khoản Threads chính thức của TOEIC Mastery (toeicmastery.click) – nền tảng luyện thi TOEIC Listening & Reading online: đề thi thử sát thực tế, từ vựng theo lộ trình, AI Mentor và phân tích điểm yếu theo từng Part.',\n  '',\n  'NHIỆM VỤ: viết 1 bài Threads bằng tiếng Việt, dựa trên trang \"' + pageTitle + '\" của TOEIC Mastery.',\n  'Kiểu bài: ' + prev.angle,\n  '',\n  'NỘI DUNG TRANG (nguồn duy nhất được dùng):',\n  '\"\"\"',\n  pageText,\n  '\"\"\"',\n  '',\n  'TÍNH NĂNG CÓ THẬT CỦA TOEIC MASTERY (chỉ được rủ người đọc bằng các tính năng này, chọn cái hợp với nội dung bài):',\n  '- Luyện nghe từng Part 1–4, mỗi Part 31 đề luyện tập.',\n  '- Kho đề bám sát cấu trúc đề thật: bộ ETS 2023 (10 đề) và Mastery ETS 2026 (10 đề), luyện Full Test hoặc từng Part.',\n  '- Ngữ pháp Part 5–6: lý thuyết, ví dụ, bài luyện; phần Mastery có 32 bài học, 1065 câu luyện tập.',\n  '- Từ vựng TOEIC 20 ngày (312 từ), flashcard, ôn lặp lại ngắt quãng nhắc ôn đúng lúc.',\n  '- Gói Pro: lời giải chi tiết khi xem lại bài; nghe chép chính tả trọn bộ ETS 2026 Part 1–4; radar phân tích điểm yếu. Nhắc tới mấy cái này thì phải ghi là gói Pro.',\n  '',\n  'QUY TẮC BẮT BUỘC:',\n  '1. Kiến thức trong bài chỉ lấy từ NỘI DUNG TRANG và kiến thức chuẩn về đề TOEIC (200 câu, 120 phút, Listening Part 1-4, Reading Part 5-7, thang điểm 10-990). Không bịa số liệu, tỉ lệ, cam kết tăng điểm hay ưu đãi.',\n  '2. Không nhắc tên bất kỳ website, ứng dụng, trung tâm hay thương hiệu nào khác. Thương hiệu duy nhất được nhắc là TOEIC Mastery.',\n  '3. Không xưng \"tôi\" kể kinh nghiệm cá nhân, không bịa câu chuyện học viên.',\n  '3b. Không nói \"không cần đăng nhập\", không nói \"free\"/\"miễn phí\": muốn học trên web phải đăng ký tài khoản.',\n  '4. Câu tiếng Anh phải đúng ngữ pháp và đúng nghĩa.',\n  '5. Tối đa 450 ký tự, kể cả hashtag. Không dùng markdown (không **, không #tiêu đề).',\n  '6. Giọng tự nhiên, gần gũi kiểu Threads (có thể \"ae\", \"nha\", \"nè\", \"=)))\"). Câu đầu là hook ngắn, cụ thể. Thân bài 2-4 dòng ngắn, có thể dùng emoji 📌✅💡🎯.',\n  '7. Câu kết rủ người đọc vào web, viết đúng tên miền \"toeicmastery.click\" (không thêm đường dẫn phía sau), nhắc 1 tính năng có thật ở trên liên quan tới nội dung bài. Ví dụ giọng: \"Trên toeicmastery.click có luyện nghe Part 3 theo từng đề sát đề thật, làm xong xem lời giải chi tiết luôn (gói Pro). Lẩy la lẩy la 💃\"',\n  '8. Dòng cuối 2-3 hashtag, trong đó có #TOEIC và #TOEICMastery.',\n  '9. Không thêm link hay tên miền nào khác.',\n  '',\n  'Chỉ trả về nội dung bài viết.',\n].join('\\n');\n\nreturn [{ json: { ...prev, pageTitle, prompt } }];"
+      },
+      "id": "make-prompt",
+      "name": "🧹 Đọc trang & tạo prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: $json.prompt }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 8192 } }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "gemini-ai",
+      "name": "🤖 Gemini – Viết bài",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "GEMINI_CREDENTIAL_ID",
+          "name": "Gemini API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 10000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Kiểm tra bài trước khi đăng. Bài không đạt -> báo lỗi và DỪNG, không đăng gì.\nconst prev = $('🧹 Đọc trang & tạo prompt').first().json;\nconst resp = $input.first().json;\n\nlet post = (resp.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').trim();\npost = post.replace(/\\*\\*/g, '').replace(/^[\"“]|[\"”]$/g, '').trim();\n\nconst problems = [];\nif (!post) problems.push('AI không trả về nội dung (finishReason: ' + (resp.candidates?.[0]?.finishReason || 'n/a') + ')');\nif (post.length > 500) problems.push('Dài ' + post.length + ' ký tự (Threads giới hạn 500)');\n// Link chỉ về trang chủ, không trỏ vào bài blog (bài blog dễ lệch chủ đề với bài đăng).\nif (!/toeicmastery\\.click/i.test(post)) problems.push('Thiếu tên miền toeicmastery.click');\nif (/toeicmastery\\.click\\/\\S/i.test(post)) problems.push('Link phải trỏ về trang chủ toeicmastery.click, không kèm đường dẫn');\nif (/\\bfree\\b|miễn phí/i.test(post)) problems.push('Nói \"free/miễn phí\" – nhiều tính năng là gói Pro');\nif (/(lời giải|giải thích) chi tiết|chép chính tả|radar/i.test(post) && !/\\bpro\\b/i.test(post)) problems.push('Nhắc tính năng Pro mà không ghi \"Pro\"');\n\nconst lower = post.toLowerCase();\nfor (const brand of prev.BLOCKED_BRANDS) {\n  if (new RegExp(brand, 'i').test(lower)) problems.push('Nhắc thương hiệu bị chặn: ' + brand);\n}\n// Mọi domain khác ngoài toeicmastery.click đều không được phép.\nconst domains = lower.match(/\\b[a-z0-9-]+(\\.[a-z0-9-]+)*\\.(vn|com|net|org|edu|io|app|click|me|co)\\b/g) || [];\nfor (const d of domains) {\n  if (!/(^|\\.)toeicmastery\\.click$/.test(d)) problems.push('Có domain lạ: ' + d);\n}\n\nif (/không cần (đăng nhập|đăng ký|tài khoản)/.test(lower)) problems.push('Nói \"không cần đăng nhập\" – web phải đăng nhập');\nif (/\\d+([.,]\\d+)?\\s*%/.test(post)) problems.push('Có số phần trăm – dễ là số liệu AI tự bịa');\nif (problems.length > 0) {\n  throw new Error('Bài KHÔNG được đăng:\\n- ' + problems.join('\\n- ') + '\\n\\nNội dung AI viết:\\n' + post);\n}\n\nreturn [{ json: { ...prev, generatedContent: post } }];"
+      },
+      "id": "validate-post",
+      "name": "✅ Kiểm tra bài trước khi đăng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.threads.net/v1.0/me/threads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "media_type",
+              "value": "TEXT"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.generatedContent }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "post-threads-container",
+      "name": "📱 Tạo bài viết Threads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        100
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "THREADS_CREDENTIAL_ID",
+          "name": "Threads access token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "id": "wait-for-threads",
+      "name": "⏱ Chờ 10s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        100
+      ],
+      "webhookId": "toeic-threads-wait"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.threads.net/v1.0/me/threads_publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $('📱 Tạo bài viết Threads').first().json.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "publish-threads-post",
+      "name": "🚀 Publish lên Threads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        100
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "THREADS_CREDENTIAL_ID",
+          "name": "Threads access token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('✅ Kiểm tra bài trước khi đăng').first().json;\nconst pub = $input.first().json;\n\n// Ghi nhớ trang vừa đăng để lần sau không lặp (giữ 30 trang gần nhất).\nconst store = $getWorkflowStaticData('global');\nstore.recentUrls = [prev.pageUrl, ...(store.recentUrls || []).filter((u) => u !== prev.pageUrl)].slice(0, 30);\n\nreturn [{\n  json: {\n    status: 'ĐÃ ĐĂNG LÊN THREADS',\n    thoiGian: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),\n    trang: prev.pageTitle,\n    link: prev.pageUrl,\n    kieuBai: prev.angle,\n    noiDung: prev.generatedContent,\n    threadsPostId: pub?.id || null,\n  },\n}];"
+      },
+      "id": "summary-result",
+      "name": "🎉 Tóm tắt bài đã đăng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "⏰ Cron – 2 lần/ngày": {
+      "main": [
+        [
+          {
+            "node": "⚙️ Cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🖱️ Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "⚙️ Cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚙️ Cấu hình": {
+      "main": [
+        [
+          {
+            "node": "🗺️ Đọc sitemap website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🗺️ Đọc sitemap website": {
+      "main": [
+        [
+          {
+            "node": "🎯 Chọn trang để quảng bá",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎯 Chọn trang để quảng bá": {
+      "main": [
+        [
+          {
+            "node": "🌐 Tải nội dung trang",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌐 Tải nội dung trang": {
+      "main": [
+        [
+          {
+            "node": "🧹 Đọc trang & tạo prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧹 Đọc trang & tạo prompt": {
+      "main": [
+        [
+          {
+            "node": "🤖 Gemini – Viết bài",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🤖 Gemini – Viết bài": {
+      "main": [
+        [
+          {
+            "node": "✅ Kiểm tra bài trước khi đăng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Kiểm tra bài trước khi đăng": {
+      "main": [
+        [
+          {
+            "node": "📱 Tạo bài viết Threads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📱 Tạo bài viết Threads": {
+      "main": [
+        [
+          {
+            "node": "⏱ Chờ 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏱ Chờ 10s": {
+      "main": [
+        [
+          {
+            "node": "🚀 Publish lên Threads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚀 Publish lên Threads": {
+      "main": [
+        [
+          {
+            "node": "🎉 Tóm tắt bài đã đăng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,12 @@
+# TOEIC Mastery – Website và AI Agent
+
+Repo bài tập lớn: website luyện thi TOEIC, AI Agent marketing và báo cáo số liệu của [TOEIC Mastery](https://toeicmastery.click).
+
+| Thư mục | Nội dung |
+|---|---|
+| [Bai_nop_ToeicMastery/](Bai_nop_ToeicMastery/README.md) | **Bài nộp**: AI Prompt Engineering, Bộ AI Skills, workflow n8n, báo cáo số liệu các kênh |
+| [toeic-mastery-main/](toeic-mastery-main/) | Mã nguồn website (Next.js + TypeScript + Prisma + PostgreSQL), kèm AI Mentor, Blog SEO Autopilot, trang quản trị và bộ workflow n8n v4 (`n8n/`) |
+| [.claude/skills/](.claude/skills/) | 7 skill của nhóm, Claude Code tự nạp khi mở repo này |
+| [luu_tru/](luu_tru/) | Mẫu email (EmailJS) dùng cho website, giữ lại để tham khảo |
+
+Mã nguồn website là bản chụp nhánh `main` của repo [toeic-mastery-main](https://github.com/duattn2005-arch/toeic-mastery-main) ngày 02/12/2026.
