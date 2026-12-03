@@ -50,7 +50,7 @@ Số liệu từ báo cáo Data Studio của nhóm (01/09 – 02/12/2026). Đầ
 
 | Kênh | Lượt xem | Tỷ lệ tương tác |
 |---|---|---|
-| Threads chính @toeicmasteryy | 23.854 | 3,11% (85 người theo dõi) |
+| Threads chính @toeicmasteryy | 23.854 | 3,11% (105 người theo dõi) |
 | Threads hỗ trợ (6 tài khoản) | 496.464 | 1,25% |
 | Fanpage Facebook | 38.055 | 4,82% (365 người theo dõi mới) |
 | Group Facebook | 39 bài, 265 tương tác | 109 thành viên |

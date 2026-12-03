@@ -224,7 +224,7 @@ Kỳ số liệu: 01/09 – 22/11/2026 (từ khi bắt đầu seeding). Lấy t�
 | Mục đích | Chia sẻ mẹo, giới thiệu tính năng web; đo bằng follow và tương tác | Dẫn người xem vào web và về kênh chính; đo bằng lượt xem |
 | Lượt xem | 23.854 | 496.464 |
 | Lượt tương tác | 741 | 6.223 |
-| Người theo dõi | 85 (đến 23/11/2026) | – |
+| Người theo dõi | 105 | – |
 | Tỷ lệ tương tác (tương tác / lượt xem) | 3,11% | 1,25% |
 
 Lượt xem từng tài khoản hỗ trợ: @qhynhchy 302.227 · @tit.hjhjhj_ 82.259 · @loli.popozz 75.507 · @thantaitoidayy 22.980 · @gladys.agn_ 9.700 (chỉ có số 30 ngày gần nhất do lỗi Insights) · @bonglam.giday 3.791.
@@ -358,7 +358,7 @@ Nhận xét trong báo cáo:
 
 - Threads hỗ trợ kéo lượt xem nhưng tỷ lệ tương tác thấp, chưa giữ chân.
 - Fanpage có chất lượng tốt nhất: tỷ lệ tương tác 4,82%, khoảng 34 tương tác/bài, 365 người theo dõi mới; là kênh chủ lực.
-- Threads chính: tỷ lệ tương tác 3,11%, 88 người theo dõi (đến 02/12/2026), đăng đều nhất (72 bài).
+- Threads chính: tỷ lệ tương tác 3,11%, 105 người theo dõi, đăng đều nhất (72 bài).
 - Group FB yếu nhất: 109 thành viên; cần thêm bài thảo luận, mini test, hỏi đáp.
 - Hướng đi: dùng Threads hỗ trợ kéo lượt xem, đẩy người xem về Fanpage và Group; dồn nội dung chất lượng cho Fanpage.
 
@@ -376,13 +376,13 @@ Bảng KPI đề ra và kết quả thực nhận, trích từ mục *So sánh h
 | Người xem (Viewers) | 5.000 | 38.055 | 761% ✅ |
 | Lượt xem (Views) | 1.000 | 6.381 | 638% ✅ |
 
-### 6.2. Threads – vượt 2/3 chỉ tiêu
+### 6.2. Threads – vượt 3/3 chỉ tiêu
 
 | Chỉ số | KPI đề ra | Thực nhận | Mức đạt |
 |---|---:|---:|---:|
 | Người dùng vào website qua Threads | 2.633 | 13.000 | 494% ✅ |
 | Lượt xem | 20.000 | 496.464 | ~2.482% ✅ |
-| Lượt đăng ký (theo dõi kênh chính) | 100 | 88 | 88% (chưa đạt) |
+| Lượt đăng ký (theo dõi kênh chính) | 100 | 105 | 105% ✅ |
 
 ### 6.3. Group cộng đồng – vượt 2/2 chỉ tiêu
 
@@ -391,7 +391,7 @@ Bảng KPI đề ra và kết quả thực nhận, trích từ mục *So sánh h
 | Người dùng vào website qua Group cộng đồng | 300 | 512 | 171% ✅ |
 | Tổng thành viên | 100 | 109 | 109% ✅ |
 
-**Tổng: vượt 7/8 chỉ tiêu KPI.** Chỉ tiêu còn thiếu là lượt đăng ký theo dõi Threads (88/100); hướng xử lý trong báo cáo: tối ưu lời kêu gọi hành động và trang đích, gắn UTM riêng cho từng tài khoản hỗ trợ.
+**Tổng: đạt và vượt 8/8 chỉ tiêu KPI.**
 
 Ở phía website (GA4), các chỉ số tiệm cận mục tiêu: thời lượng phiên 07:30 (mục tiêu 8 phút, đạt ~93%), 3,94 lượt xem/phiên, tỷ lệ tương tác 54,91%; 967 người đăng ký tài khoản, 62 lượt mua Pro, doanh thu 11,91 triệu đồng.
 

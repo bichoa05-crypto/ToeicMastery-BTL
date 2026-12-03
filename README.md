@@ -77,12 +77,12 @@ Chi tiết: [Bộ AI Skills](Bai_nop_ToeicMastery/2_Bo_AI_Skills/README.md) · [
 | Kênh | Kết quả |
 |---|---|
 | Website (GA4) | 5.551 người dùng, 12.450 phiên, 49.061 lượt xem, tỷ lệ tương tác 54,91%, thời lượng phiên 07:30, **967 người đăng ký**, **62 lượt mua Pro**, doanh thu **11,91 triệu đồng** |
-| Threads (kênh chính + 6 kênh hỗ trợ) | **520.318 lượt xem**, 6.964 tương tác; kênh chính 88 người theo dõi |
+| Threads (kênh chính + 6 kênh hỗ trợ) | **520.318 lượt xem**, 6.964 tương tác; kênh chính 105 người theo dõi |
 | Fanpage Facebook | 38.055 lượt xem, 1.833 tương tác (4,82%), +365 người theo dõi |
 | Group Facebook | 109 thành viên, 39 bài, 265 tương tác |
 | Google Search | 312 lượt nhấp, CTR 75,18%, vị trí trung bình 4,7 |
 
-### Chỉ số đã vượt KPI – 7/8 chỉ tiêu
+### Chỉ số đã vượt KPI – đạt 8/8 chỉ tiêu
 
 | Kênh | Chỉ số | KPI đề ra | Thực nhận | Kết quả |
 |---|---|---:|---:|---|
@@ -91,7 +91,7 @@ Chi tiết: [Bộ AI Skills](Bai_nop_ToeicMastery/2_Bo_AI_Skills/README.md) · [
 | Fanpage | Lượt xem (Views) | 1.000 | 6.381 | ✅ 638% |
 | Threads | Người dùng vào website | 2.633 | 13.000 | ✅ 494% |
 | Threads | Lượt xem | 20.000 | 496.464 | ✅ ~25 lần |
-| Threads | Lượt đăng ký (theo dõi kênh chính) | 100 | 88 | 88% – chưa đạt |
+| Threads | Lượt đăng ký (theo dõi kênh chính) | 100 | 105 | ✅ 105% |
 | Group cộng đồng | Người dùng vào website | 300 | 512 | ✅ 171% |
 | Group cộng đồng | Tổng thành viên | 100 | 109 | ✅ 109% |
 

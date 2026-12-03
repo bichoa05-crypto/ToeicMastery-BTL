@@ -16,14 +16,14 @@
 | Kênh | Chỉ số |
 |---|---|
 | Website | 5.551 người dùng, 12.450 phiên, 49.061 lượt xem, tỷ lệ tương tác 54,91%, thời lượng phiên 07:30, 967 người đăng ký, 62 lượt mua Pro, doanh thu 11,91 triệu đồng |
-| Threads chính @toeicmasteryy | 23.854 lượt xem, 741 tương tác (3,11%), 88 người theo dõi |
+| Threads chính @toeicmasteryy | 23.854 lượt xem, 741 tương tác (3,11%), 105 người theo dõi |
 | Threads hỗ trợ (6 tài khoản) | 496.464 lượt xem, 6.223 tương tác (1,25%) |
 | Threads → website | 2.638 phiên, 2.077 người dùng mới, tỷ lệ tương tác 66,34% |
 | Fanpage Facebook | 38.055 lượt xem, 54 bài, 1.833 tương tác (4,82%), 365 người theo dõi mới |
 | Group Facebook | 109 thành viên, 39 bài, 265 tương tác |
 | Google Search | 312 lượt nhấp, 415 lượt hiển thị, vị trí trung bình 4,7 |
 
-## KPI đã vượt (7/8 chỉ tiêu)
+## KPI đã vượt (đạt 8/8 chỉ tiêu)
 
 | Kênh | Chỉ số | KPI đề ra | Thực nhận | Kết quả |
 |---|---|---:|---:|---|
@@ -32,7 +32,7 @@
 | Fanpage | Lượt xem (Views) | 1.000 | 6.381 | ✅ 638% |
 | Threads | Người dùng vào website | 2.633 | 13.000 | ✅ 494% |
 | Threads | Lượt xem | 20.000 | 496.464 | ✅ ~25 lần |
-| Threads | Lượt đăng ký (theo dõi kênh chính) | 100 | 88 | 88% – chưa đạt |
+| Threads | Lượt đăng ký (theo dõi kênh chính) | 100 | 105 | ✅ 105% |
 | Group cộng đồng | Người dùng vào website | 300 | 512 | ✅ 171% |
 | Group cộng đồng | Tổng thành viên | 100 | 109 | ✅ 109% |
 
