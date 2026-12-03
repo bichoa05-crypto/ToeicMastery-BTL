@@ -3,7 +3,9 @@
 - Website: https://toeicmastery.click
 - Kỳ báo cáo: 01/09/2026 – 02/12/2026 (một số mục ghi kỳ riêng ngay tại mục đó)
 - Báo cáo gốc (Data Studio / Looker Studio): https://datastudio.google.com/reporting/10ad48ac-cd93-4ae9-86d9-ce6bf68c6c47
-- Bản PDF xuất từ báo cáo: [Toeic_Mastery_Google_Analytics_Marketing_Website.pdf](Toeic_Mastery_Google_Analytics_Marketing_Website.pdf)
+- **File báo cáo tổng hợp (PDF):** [ToeicMastery_Bao_cao_so_lieu_va_KPI.pdf](ToeicMastery_Bao_cao_so_lieu_va_KPI.pdf)
+
+> **Ghi chú:** Báo cáo gồm **số liệu GA4**, **số liệu các kênh truyền thông** (Threads, Fanpage, Group Facebook), **so sánh giữa các kênh** và **các chỉ số KPI đã vượt**. Nhóm đã gộp toàn bộ báo cáo vào một file PDF ở trên (số liệu cập nhật đến 03/12/2026). Bảng KPI xem ở [mục 6](#6-chỉ-số-kpi-đã-vượt).
 - Ảnh chụp từng trang báo cáo: thư mục [anh/](anh/)
 
 Báo cáo có 8 trang. Số liệu dưới đây chép lại từ báo cáo, lấy ngày 02/12/2026.
@@ -229,7 +231,7 @@ Lượt xem từng tài khoản hỗ trợ: @qhynhchy 302.227 · @tit.hjhjhj_ 82
 
 Nhận xét: kênh hỗ trợ là "loa phát", mang về gần như toàn bộ lượt xem; kênh chính là "điểm giữ chân", ít người thấy hơn nhưng tỷ lệ tương tác cao gấp khoảng 2,5 lần.
 
-> Ghi chú: 3 biểu đồ theo thời gian ở mục 2 của trang Threads (tổng lượt xem 90 ngày, tăng trưởng follower, người xem và tương tác) đang báo "Lỗi hệ thống" trong Data Studio do một tài khoản phụ mất quyền truy cập Insights, nên không có trong bản PDF.
+> Ghi chú: Số liệu Threads lấy từ Threads Insights (bảng tổng hợp do nhóm nhập), 01/09 – 22/11/2026. Riêng @gladys.agn_ chỉ có lượt xem 30 ngày gần nhất do tài khoản bị lỗi Insights.
 
 ### 2.2. Hiệu quả theo nhóm nội dung
 
@@ -356,6 +358,40 @@ Nhận xét trong báo cáo:
 
 - Threads hỗ trợ kéo lượt xem nhưng tỷ lệ tương tác thấp, chưa giữ chân.
 - Fanpage có chất lượng tốt nhất: tỷ lệ tương tác 4,82%, khoảng 34 tương tác/bài, 365 người theo dõi mới; là kênh chủ lực.
-- Threads chính: tỷ lệ tương tác 3,11%, 85 người theo dõi; cần đăng đều hơn.
+- Threads chính: tỷ lệ tương tác 3,11%, 88 người theo dõi (đến 02/12/2026), đăng đều nhất (72 bài).
 - Group FB yếu nhất: 109 thành viên; cần thêm bài thảo luận, mini test, hỏi đáp.
 - Hướng đi: dùng Threads hỗ trợ kéo lượt xem, đẩy người xem về Fanpage và Group; dồn nội dung chất lượng cho Fanpage.
+
+---
+
+## 6. Chỉ số KPI đã vượt
+
+Bảng KPI đề ra và kết quả thực nhận, trích từ mục *So sánh hiệu quả các kênh truyền thông → 4. Kết quả đạt được* trong [file PDF](ToeicMastery_Bao_cao_so_lieu_va_KPI.pdf).
+
+### 6.1. Fanpage – vượt cả 3/3 chỉ tiêu
+
+| Chỉ số | KPI đề ra | Thực nhận | Mức đạt |
+|---|---:|---:|---:|
+| Người dùng vào website qua Fanpage | 2.000 | 4.154 | 208% ✅ |
+| Người xem (Viewers) | 5.000 | 38.055 | 761% ✅ |
+| Lượt xem (Views) | 1.000 | 6.381 | 638% ✅ |
+
+### 6.2. Threads – vượt 2/3 chỉ tiêu
+
+| Chỉ số | KPI đề ra | Thực nhận | Mức đạt |
+|---|---:|---:|---:|
+| Người dùng vào website qua Threads | 2.633 | 13.000 | 494% ✅ |
+| Lượt xem | 20.000 | 496.464 | ~2.482% ✅ |
+| Lượt đăng ký (theo dõi kênh chính) | 100 | 88 | 88% (chưa đạt) |
+
+### 6.3. Group cộng đồng – vượt 2/2 chỉ tiêu
+
+| Chỉ số | KPI đề ra | Thực nhận | Mức đạt |
+|---|---:|---:|---:|
+| Người dùng vào website qua Group cộng đồng | 300 | 512 | 171% ✅ |
+| Tổng thành viên | 100 | 109 | 109% ✅ |
+
+**Tổng: vượt 7/8 chỉ tiêu KPI.** Chỉ tiêu còn thiếu là lượt đăng ký theo dõi Threads (88/100); hướng xử lý trong báo cáo: tối ưu lời kêu gọi hành động và trang đích, gắn UTM riêng cho từng tài khoản hỗ trợ.
+
+Ở phía website (GA4), các chỉ số tiệm cận mục tiêu: thời lượng phiên 07:30 (mục tiêu 8 phút, đạt ~93%), 3,94 lượt xem/phiên, tỷ lệ tương tác 54,91%; 967 người đăng ký tài khoản, 62 lượt mua Pro, doanh thu 11,91 triệu đồng.
+
